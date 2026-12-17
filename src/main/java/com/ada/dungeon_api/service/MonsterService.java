@@ -33,7 +33,24 @@ public class MonsterService {
         return Optional.empty();
     }
     return Optional.of(monsterRepository.save(monster));
+    }
+
+    public Optional<Monster> update(String name, Monster newVersion){
+        Optional<Monster> found = monsterRepository.findFirstByName(name);
+        if(found.isEmpty()){
+            return Optional.empty();
+        }
+        Monster monster = found.get();
+
+        monster.setName(newVersion.getName());
+        monster.setType(newVersion.getType());
+        monster.setLevel(newVersion.getLevel());
+        monster.setLoots(newVersion.getLoots());
+        monster.setZoneId(newVersion.getZoneId());
+
+        return Optional.of(monsterRepository.save(monster));
+    }
 }
 
     
-}
+

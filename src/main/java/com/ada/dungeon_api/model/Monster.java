@@ -38,4 +38,12 @@ public class Monster {
     public List <String> getLoots() {return loots;}
     public Integer getId(){ return id;}
 
+    public void setName(String name) {this.name = name;}
+    public void setType(String type) {this.type = type;}
+    public void setLevel(int level) {this.level = level;}
+    public void setZoneId(Integer zoneId) {this.zoneId = zoneId;}
+    public void setLoots(List<String> loots) {this.loots = loots;}
+
+
+
 }

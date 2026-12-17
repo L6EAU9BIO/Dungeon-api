@@ -16,6 +16,9 @@ import java.util.Optional;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
 
 
 
@@ -51,6 +54,16 @@ public class MonsterController {
                 .body(Map.of("error", "La zone " + monster.getZoneId() + " n'existe pas"));
         }
         return ResponseEntity.status(HttpStatus.CREATED).body(saved.get());
+    }
+
+    @PutMapping("/monsters/{name}")
+    public ResponseEntity<Object> update(@PathVariable String name, @RequestBody Monster newVersion){
+        Optional<Monster> updated = service.update(name, newVersion);
+        if(updated.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", "Le monstre " + name + " n'existe pas"));
+        }
+        return ResponseEntity.ok(updated.get());
     }
     
 
