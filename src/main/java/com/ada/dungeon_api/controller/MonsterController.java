@@ -11,8 +11,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import java.util.Map;
+import java.util.Optional;
+
 import org.springframework.http.HttpStatus;
-import com.ada.dungeon_api.model.Monster;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -20,10 +21,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController 
 public class MonsterController {
+
     private final MonsterService service;
 
     public MonsterController(MonsterService service){
         this.service = service;
+        
     }
 
     @GetMapping("/monsters")
@@ -41,9 +44,13 @@ public class MonsterController {
     } 
 
     @PostMapping("/monsters")
-    public ResponseEntity <Monster> create(@RequestBody Monster monster){
-        Monster  saved = service.create(monster);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    public ResponseEntity <Object> create(@RequestBody Monster monster){
+        Optional<Monster> saved = service.create(monster);
+        if (saved.isEmpty()){
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(Map.of("error", "La zone " + monster.getZoneId() + " n'existe pas"));
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved.get());
     }
     
 
