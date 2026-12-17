@@ -42,8 +42,8 @@ public class MonsterController {
 
     @PostMapping("/monsters")
     public ResponseEntity <Monster> create(@RequestBody Monster monster){
-        service.create(monster);
-        return ResponseEntity.status(HttpStatus.CREATED).body(monster);
+        Monster  saved = service.create(monster);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
     
 
