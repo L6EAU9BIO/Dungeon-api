@@ -22,4 +22,8 @@ public class ZoneService {
     public List<Zone> findByName(String name){
         return zoneRepository.findByNameContainingIgnoreCase(name);
     }
+
+    public Zone create(Zone zone){
+        return zoneRepository.save(zone);
+    }
 }
