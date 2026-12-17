@@ -2,25 +2,37 @@ package com.ada.dungeon_api.model;
 
 import java.util.List;
 
-public class Monster {
-    private final String name;
-    private final String type;
-    private final int level;
-    private final String zone;
-    private final List <String> loots;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 
-    public Monster(String name, String type, int level, String zone, List <String> loots){
+@Entity
+public class Monster {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private  String name;
+    private  String type;
+    private  int level;
+    private  Integer zoneId;
+    private  List <String> loots;
+
+    public  Monster(String name, String type, int level, Integer zoneId, List <String> loots){
         this.name = name;
         this.type = type;
         this.level = level;
-        this.zone = zone;
+        this.zoneId = zoneId;
         this.loots = loots;
     }
+
+    protected Monster() {}
     
     public String getName() {return name;}
     public String getType() {return type;}
     public int getLevel() {return level;}
-    public String getZone() {return zone;}
+    public Integer getZoneId() {return zoneId;}
     public List <String> getLoots() {return loots;}
+    public Integer getId(){ return id;}
 
 }
