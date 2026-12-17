@@ -33,5 +33,9 @@ public class Zone {
     public int getDepth() {return depth;}
     public Integer getId() {return id;}
 
+    public void setName(String name) {this.name = name;}
+    public void setDescription(String description) {this.description = description;}
+    public void setDepth(int depth) {this.depth = depth;}
+
 }
  
