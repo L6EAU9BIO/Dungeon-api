@@ -1,9 +1,11 @@
 package com.ada.dungeon_api.service;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.ada.dungeon_api.model.Monster;
 import com.ada.dungeon_api.model.Zone;
 import com.ada.dungeon_api.repository.ZoneRepository;
 
@@ -25,5 +27,19 @@ public class ZoneService {
 
     public Zone create(Zone zone){
         return zoneRepository.save(zone);
+    }
+
+    public Optional<Zone> update(String name, Zone newVersion){
+        Optional<Zone> found = zoneRepository.findFirstByName(name);
+        if(found.isEmpty()){
+            return Optional.empty();
+        }
+        Zone zone = found.get();
+
+        zone.setName(newVersion.getName());
+        zone.setDescription(newVersion.getDescription());
+        zone.setDepth(newVersion.getDepth());
+
+        return Optional.of(zoneRepository.save(zone));
     }
 }
