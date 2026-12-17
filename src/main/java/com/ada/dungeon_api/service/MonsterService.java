@@ -21,17 +21,11 @@ public class MonsterService {
     }
 
     public List <Monster> findByType(String type) {
-        List<Monster> result = new ArrayList<>();
-        for(Monster monster : monsterRepository.findAll()) {
-            if(monster.getType().equalsIgnoreCase(type)){
-                result.add(monster);
-            }
-        }
-        return result;
+        return monsterRepository.findByTypeIgnoreCase(type);
     }
 
-    public void create(Monster monster){
-        monsterRepository.create(monster);
+    public Monster create(Monster monster){
+        return monsterRepository.save(monster);
     }
 
     

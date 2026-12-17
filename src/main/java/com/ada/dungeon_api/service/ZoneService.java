@@ -21,12 +21,6 @@ public class ZoneService {
     }
 
     public List<Zone> findByName(String name){
-        List<Zone> result = new ArrayList<>();
-        for (Zone zone : zoneRepository.findAll()) {
-            if(zone.getName().toLowerCase().contains(name.toLowerCase())){
-                result.add(zone);
-            }
-        }
-        return result;
+        return zoneRepository.findByNameContainingIgnoreCase(name);
     }
 }
