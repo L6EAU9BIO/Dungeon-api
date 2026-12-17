@@ -1,9 +1,19 @@
 package com.ada.dungeon_api.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+
+@Entity
 public class Zone {
-    private final String name;
-    private final String description;
-    private final int depth;
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private  String name;
+    private  String description;
+    private  int depth;
 
     public Zone(String name, String description, int depth){
         this.name = name;
@@ -11,8 +21,14 @@ public class Zone {
         this.depth = depth;
     }
 
+    protected Zone(){
+
+    }
+
     public String getName() {return name;}
     public String getDescription() {return description;}
     public int getDepth() {return depth;}
+    public Integer getId() {return id;}
 
 }
+ 
