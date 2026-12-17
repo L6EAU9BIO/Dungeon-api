@@ -1,6 +1,5 @@
 package com.ada.dungeon_api.service;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -21,12 +20,10 @@ public class ZoneService {
     }
 
     public List<Zone> findByName(String name){
-        List<Zone> result = new ArrayList<>();
-        for (Zone zone : zoneRepository.findAll()) {
-            if(zone.getName().toLowerCase().contains(name.toLowerCase())){
-                result.add(zone);
-            }
-        }
-        return result;
+        return zoneRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public Zone create(Zone zone){
+        return zoneRepository.save(zone);
     }
 }
