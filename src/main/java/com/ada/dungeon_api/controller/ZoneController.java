@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ada.dungeon_api.model.Zone;
 import com.ada.dungeon_api.service.ZoneService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+
 
 @RestController 
 public class ZoneController {
@@ -34,4 +37,11 @@ public class ZoneController {
         }
         return ResponseEntity.ok(zones);
     }
+
+    @PostMapping("/zones")
+    public ResponseEntity<Zone> create(@RequestBody Zone zone) {
+        Zone saved = service.create(zone);
+        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    }
+    
 }
